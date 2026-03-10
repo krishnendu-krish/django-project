@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Edit Student</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Phone</label>
+        <input type="text" name="phone"
+               value="{{ student.phone }}"
+               class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        <textarea name="address"
+                  class="form-control">{{ student.address }}</textarea>
+    </div>
+
+    <hr>
+
+    <h5>Assign Courses</h5>
+
+    {% for course in courses %}
+    <div class="form-check">
+        <input type="checkbox"
+               name="courses"
+               value="{{ course.id }}"
+               class="form-check-input"
+               {% if course.id in enrolled_courses %}checked{% endif %}>
+
+        <label class="form-check-label">
+            {{ course.title }}
+        </label>
+    </div>
+    {% endfor %}
+
+    <br>
+
+    <button class="btn btn-success">Update Student</button>
+</form>
+
+<a href="{% url 'student_list' %}" class="btn btn-secondary mt-2">
+    Back
+</a>
+
+{% endblock %}

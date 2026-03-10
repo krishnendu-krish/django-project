@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>{{ course.title }}</h3>
+
+<p><strong>Description:</strong> {{ course.description }}</p>
+<p><strong>Duration:</strong> {{ course.duration }}</p>
+
+<hr>
+
+{% if is_teacher %}
+
+<h4>Enrolled Students</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Email</th>
+        <th>Roll</th>
+        <th>Department</th>
+    </tr>
+
+    {% for enrollment in enrollments %}
+    <tr>
+        <td>{{ enrollment.student.user.email }}</td>
+        <td>{{ enrollment.student.roll_number }}</td>
+        <td>{{ enrollment.student.department }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4" class="text-center">
+            No students enrolled in this course
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'course_list' %}" class="btn btn-secondary">
+    Back
+</a>
+
+{% elif is_student %}
+
+<a href="{% url 'course_list' %}" class="btn btn-secondary">
+    Back
+</a>
+
+{% endif %}
+
+{% endblock %}

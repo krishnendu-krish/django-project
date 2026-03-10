@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f8f9fc;
+    }
+
+    .dashboard-container {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dashboard-card {
+        width: 100%;
+        max-width: 700px;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        padding: 45px;
+    }
+
+    .dashboard-title {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .dashboard-subtitle {
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+    .action-btn {
+        width: 220px;
+        padding: 10px;
+        border-radius: 6px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container dashboard-container">
+    <div class="dashboard-card text-center">
+
+        <h3 class="dashboard-title mb-2">Teacher's Dashboard</h3>
+        <p class="dashboard-subtitle mb-4">
+            Manage students and courses efficiently.
+        </p>
+
+        <hr class="mb-4">
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+            <a href="{% url 'student_list' %}" 
+               class="btn btn-primary action-btn">
+                View Students List
+            </a>
+
+            <a href="{% url 'course_list' %}" 
+               class="btn btn-outline-dark action-btn">
+                Manage Courses
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

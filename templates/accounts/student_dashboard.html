@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .dashboard-wrapper {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dashboard-card {
+        width: 100%;
+        max-width: 600px;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        padding: 40px;
+        background: #ffffff;
+    }
+
+    .dashboard-title {
+        font-weight: 600;
+        color: #343a40;
+    }
+
+    .dashboard-subtitle {
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+    .btn-dashboard {
+        width: 180px;
+        padding: 10px;
+        border-radius: 6px;
+        font-weight: 500;
+    }
+
+    .btn-dashboard:hover {
+        opacity: 0.9;
+    }
+</style>
+
+<div class="container dashboard-wrapper">
+    <div class="dashboard-card text-center">
+
+        <h3 class="dashboard-title mb-2">Dashboard</h3>
+        <p class="dashboard-subtitle mb-4">
+            Access and manage your information efficiently.
+        </p>
+
+        <hr class="mb-4">
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+            <a href="{% url 'student_profile' %}" 
+               class="btn btn-outline-primary btn-dashboard">
+                Profile
+            </a>
+
+            <a href="{% url 'course_list' %}" 
+               class="btn btn-primary btn-dashboard">
+                Course
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    {% if request.user.role == 'teacher' %}
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>All Courses</h3>
+            <a href="{% url 'add_course' %}" class="btn btn-primary">
+                Add Course
+            </a>
+        </div>
+
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Duration</th>
+                    <th width="120">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>
+                        <a href="{% url 'course_detail' course.id %}">
+                            {{ course.title }}
+                        </a>
+                    </td>
+                    <td>{{ course.description }}</td>
+                    <td>{{ course.duration }}</td>
+                    <td>
+                        <a href="{% url 'edit_course' course.id %}"
+                           class="btn btn-warning btn-sm">
+                           Edit
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No Courses Available
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% elif request.user.role == 'student' %}
+
+        <h3 class="mb-3">My Courses</h3>
+
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                <tr>
+                    <td>
+                        <a href="{% url 'course_detail' enrollment.course.id %}">
+                            {{ enrollment.course.title }}
+                        </a>
+                    </td>
+                    <td>{{ enrollment.course.description }}</td>
+                    <td>{{ enrollment.course.duration }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">
+                        No Courses Assigned
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% endif %}
+
+    <div class="mt-3">
+        {% if request.user.role == 'teacher' %}
+            <a href="{% url 'teacher_dashboard' %}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        {% elif request.user.role == 'student' %}
+            <a href="{% url 'student_dashboard' %}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

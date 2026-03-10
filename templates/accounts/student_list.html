@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-3">All Students</h3>
+
+<form method="GET" class="mb-3">
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text"
+                   name="q"
+                   value="{{ request.GET.q }}"
+                   placeholder="Search by email..."
+                   class="form-control">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary">Search</button>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Email</th>
+                    <th>Roll</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th width="120">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.user.email }}</td>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.year_of_admission }}</td>
+                    <td>{{ student.phone|default:"-" }}</td>
+                    <td>{{ student.address|default:"-" }}</td>
+                    <td>
+                        <a href="{% url 'edit_student' student.id %}"
+                           class="btn btn-warning btn-sm">
+                           Edit
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No Students Found
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+
+            <div>
+                {% if students.has_previous %}
+                    <a class="btn btn-outline-secondary btn-sm"
+                       href="?page={{ students.previous_page_number }}&q={{ request.GET.q }}">
+                       Previous
+                    </a>
+                {% endif %}
+            </div>
+
+            <div>
+                Page {{ students.number }} of {{ students.paginator.num_pages }}
+            </div>
+
+            <div>
+                {% if students.has_next %}
+                    <a class="btn btn-outline-secondary btn-sm"
+                       href="?page={{ students.next_page_number }}&q={{ request.GET.q }}">
+                       Next
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{% url 'teacher_dashboard' %}"
+       class="btn btn-primary">
+       Back
+    </a>
+</div>
+
+{% endblock %}
